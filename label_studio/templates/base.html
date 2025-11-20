@@ -236,6 +236,27 @@
     })();
 
   </script>
+  <script>
+  // dida hack for edit text shortcut
+  document.addEventListener("keydown", function (event) {
+    // Check for Alt+e
+    if ((event.altKey && event.key.toLowerCase() === "e") || (event.metaKey && event.key.toLowerCase() === "e")) {
+      event.preventDefault(); // stop browser default (like search)
+
+      const button = document.querySelector('button[aria-label="Edit Region"]');
+      button.click();
+
+      const textarea = document.querySelector('textarea');
+      textarea.focus();
+      if (textarea) {
+        textarea.focus();
+        console.log("Focused the textarea!");
+      } else {
+        console.warn("No textarea found");
+      }
+    }
+    });
+  </script>
 {% endblock %}
 
 <div id="dynamic-content">
